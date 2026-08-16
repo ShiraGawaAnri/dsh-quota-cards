@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+/* ---- DSW dark-theme tokens (extracted from design-platform.css) ---- */
+:root{
+  --dsw-alias-bg-base: rgb(21,21,23);
+  --dsw-alias-bg-layer-1: rgb(35,35,36);
+  --dsw-alias-bg-layer-2: rgb(44,44,46);
+  --dsw-alias-border-l1: rgba(255,255,255,.06);
+  --dsw-alias-border-l2: rgba(255,255,255,.12);
+  --dsw-alias-brand-primary: rgb(249,250,251);
+  --dsw-alias-interactive-bg-hover: rgba(255,255,255,.08);
+  --dsw-alias-label-caption: rgb(129,133,140);
+  --dsw-alias-label-primary: rgb(249,250,251);
+  --dsw-alias-label-secondary: rgb(207,211,214);
+  --dsw-alias-state-error-primary: rgb(242,90,90);
+  --dsw-alias-state-success-primary: rgb(34,197,94);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}
+
+/* ---- DSH settings shell (settings-general) ---- */
+.panel{width:800px;height:720px;background:var(--dsw-alias-bg-layer-2);border-radius:24px;display:flex;overflow:hidden;margin:24px auto}
+.nav{width:188px;flex:none;padding:22px 12px 0;background:var(--dsw-alias-bg-layer-2)}
+.navTitle{padding:0 12px;font-size:16px;font-weight:500;line-height:24px;color:var(--dsw-alias-label-primary)}
+.navCell{height:40px;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:12px;font-size:14px;color:var(--dsw-alias-label-secondary)}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.header{height:54px;flex:none;padding:20px 14px 8px 10px;display:flex;justify-content:flex-end}
+.options{flex:1;min-height:0;padding:0 24px 24px;overflow-y:auto}
+
+/* ---- dsh-quota-cards settings CSS (verbatim from lib/client.js) ---- */
+.qc-settings{display:flex;flex-direction:column;gap:14px;padding:10px 6px 18px;color:var(--dsw-alias-label-primary,#23272f);font-size:13px;max-width:760px}
+.qc-settings-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qc-settings-title{margin:0;font-size:14px;font-weight:600}
+.qc-card-panel{border:1px solid var(--dsw-alias-border-l1,#e2e5ea);border-radius:10px;overflow:hidden;background:var(--dsw-alias-bg-layer-1,#fff)}
+.qc-panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;font-size:13px;font-weight:600;background:var(--dsw-alias-bg-layer-2,#f6f7f9);border-bottom:1px solid var(--dsw-alias-border-l1,#e2e5ea)}
+.qc-badge-status{font-size:11px;padding:2px 9px;border-radius:999px;font-weight:500}
+.qc-badge-status[data-ok=true]{background:rgba(46,125,50,.13);color:var(--dsw-alias-state-success-primary,#2e7d32)}
+.qc-badge-status[data-ok=false]{background:rgba(198,40,40,.1);color:var(--dsw-alias-state-error-primary,#c62828)}
+.qc-form{display:grid;grid-template-columns:1fr 180px auto;gap:12px;align-items:end;padding:12px 14px}
+.qc-field{display:grid;gap:5px;min-width:0}
+.qc-field>span{font-size:11.5px;color:var(--dsw-alias-label-secondary,#6b7280)}
+.qc-field input,.qc-field select{appearance:none;box-sizing:border-box;width:100%;height:32px;padding:0 10px;border:1px solid var(--dsw-alias-border-l2,#c8ccd4);border-radius:7px;background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#23272f);font-size:12.5px}
+.qc-field input:focus,.qc-field select:focus{outline:2px solid var(--dsw-alias-brand-primary,#3d6ef7);outline-offset:-1px;border-color:transparent}
+.qc-save-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qc-btn{appearance:none;border:1px solid var(--dsw-alias-border-l2,#c8ccd4);background:var(--dsw-alias-bg-layer-2,#f4f6f8);color:var(--dsw-alias-label-primary,#23272f);border-radius:7px;padding:6px 16px;cursor:pointer;font-size:12.5px;line-height:1.4}
+.qc-btn:hover:not(:disabled){border-color:var(--dsw-alias-brand-primary,#3d6ef7)}
+.qc-btn:disabled{opacity:.45;cursor:not-allowed}
+.qc-note{font-size:12px;color:var(--dsw-alias-state-success-primary,#2e7d32)}
+.qc-error{font-size:12px;color:var(--dsw-alias-state-error-primary,#c62828)}
+.qc-hint{font-size:11.5px;color:var(--dsw-alias-label-secondary,#8a919c);line-height:1.5;padding:0 14px 10px}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="nav">
+    <div class="navTitle">设置</div>
+    <div class="navCell">常规</div>
+    <div class="navCell">模型</div>
+    <div class="navCell">额度查询</div>
+    <div class="navCell">插件</div>
+  </div>
+  <div class="content">
+    <div class="header"></div>
+    <div class="options">
+      <!-- 以下为插件渲染出的 DOM，与 lib/client.js 完全一致 -->
+      <div class="qc-settings">
+        <div class="qc-settings-head">
+          <h3 class="qc-settings-title">额度查询</h3>
+          <button class="qc-btn">重新加载</button>
+        </div>
+
+        <div class="qc-card-panel">
+          <div class="qc-panel-title">
+            <span>DeepSeek 余额</span>
+            <span class="qc-badge-status" data-ok="true">已配置</span>
+          </div>
+          <div class="qc-form">
+            <label class="qc-field"><span>Credential 引用</span><input type="text" spellcheck="false" value="DEEPSEEK_API_KEY"></label>
+            <label class="qc-field"><span>自动刷新周期</span>
+              <select><option>1 分钟</option><option>5 分钟</option><option selected>10 分钟</option><option>30 分钟</option><option>60 分钟</option></select>
+            </label>
+            <span class="qc-hint" style="padding:0">刷新余额，仅在本机 Host 内请求，密钥不会发送到浏览器。</span>
+          </div>
+        </div>
+
+        <div class="qc-card-panel">
+          <div class="qc-panel-title">
+            <span>OpenCode Go 流量</span>
+            <span class="qc-badge-status" data-ok="true">已配置</span>
+          </div>
+          <div class="qc-form">
+            <label class="qc-field"><span>Credential 引用</span><input type="text" spellcheck="false" value="OPENCODE_GO_API_KEY"></label>
+            <label class="qc-field"><span>自动刷新周期</span>
+              <select><option>1 分钟</option><option>5 分钟</option><option selected>10 分钟</option><option>30 分钟</option><option>60 分钟</option></select>
+            </label>
+            <span class="qc-hint" style="padding:0">5小时/每周/每月剩余 Token 流量。</span>
+          </div>
+        </div>
+
+        <div class="qc-save-row">
+          <button class="qc-btn">保存并生效</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+window.addEventListener('load', () => {
+  const rows = [];
+  document.querySelectorAll('.qc-settings *').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    rows.push(JSON.stringify({
+      cls: el.className && String(el.className).slice(0, 40),
+      tag: el.tagName,
+      x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height),
+      text: (el.textContent || '').trim().slice(0, 22),
+      display: cs.display, position: cs.position, z: cs.zIndex,
+      fontSize: cs.fontSize, wsn: cs.whiteSpace, ovf: cs.overflow,
+    }));
+  });
+  const pre = document.createElement('pre');
+  pre.id = 'geom';
+  pre.textContent = rows.join('\n');
+  document.body.appendChild(pre);
+});
+</script></body>
+</html>
+
