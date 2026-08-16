@@ -1,9 +1,12 @@
+[中文](README.zh.md) | [English](README.md)
+
 # dsh-quota-cards
 
-DSH account-quota plugin: a resident Card at the **left end of the composer**
-that follows the selected model and shows the matching account readout —
-DeepSeek balance, or OpenCode Go 5h/weekly/monthly remaining token usage —
-with a debounced manual refresh button and interval-based auto refresh.
+A DSH account-quota plugin. It keeps a resident Card at the **left end of the
+composer** that follows the selected model and shows the matching account
+readout — DeepSeek balance, or OpenCode Go remaining token usage over the
+**5h (rolling) / weekly / monthly** windows — with a debounced manual refresh
+button and interval-based auto refresh.
 
 ## Features
 
@@ -39,17 +42,17 @@ with a debounced manual refresh button and interval-based auto refresh.
 - **DeepSeek**: `GET https://api.deepseek.com/user/balance` with
   `Authorization: Bearer <key>`.
 - **OpenCode Go**: `GET https://opencode.ai/zen/go/v1/usage` with
-  `Authorization: Bearer <key>` (the same Anthropic-compatible key you already
-  use when `ANTHROPIC_BASE_URL` points at `opencode.ai/zen/go`).
+  `Authorization: Bearer <key>` (the same Anthropic-compatible key used when
+  `ANTHROPIC_BASE_URL` points at `opencode.ai/zen/go`).
 - Keys are resolved host-side via `ctx.credentials.resolve()`; the browser only
   receives read-only fetched results. Settings writes require a same-origin
   POST.
 - The host caches each provider's readout for its configured interval; manual
   refresh (`force=1`) bypasses the cache.
 
-## Install (once the receiver has the zip)
+## Installation
 
-Prereqs: DSH installed (`dsh web` runs) and `pnpm` on PATH (`dsh plugin`
+Prerequisites: DSH installed (`dsh web` runs) and `pnpm` on PATH (`dsh plugin`
 forwards to pnpm).
 
 ```powershell
